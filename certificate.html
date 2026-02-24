@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>תעודת סיום - JavaGarden</title>
+    <style>
+        body { font-family: 'Segoe UI', serif; background: #2c3e50; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .cert-container {
+            background: white;
+            padding: 50px;
+            width: 700px;
+            text-align: center;
+            border: 15px double #4caf50;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            background-image: radial-gradient(circle, #f9f9f9 20%, #ffffff 100%);
+        }
+        .cert-container::after {
+            content: '🌿';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 50px;
+            opacity: 0.2;
+        }
+        h1 { font-size: 3.5rem; color: #2e7d32; margin: 0; }
+        h2 { font-size: 1.5rem; color: #555; text-transform: uppercase; letter-spacing: 2px; }
+        .name { font-size: 2.5rem; font-weight: bold; color: #333; margin: 30px 0; border-bottom: 2px solid #4caf50; display: inline-block; padding: 0 20px; }
+        p { font-size: 1.2rem; color: #666; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+        .stamp { margin-top: 40px; font-size: 80px; }
+        .btn-print { margin-top: 30px; padding: 10px 25px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        @media print { .btn-print, .back-home { display: none; } }
+        .back-home { margin-top: 20px; display: block; color: #2196f3; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="cert-container">
+        <h2>תעודת הצטיינות</h2>
+        <h1>MASTERY IN JAVA</h1>
+        <p>מוענק בזאת ל-</p>
+        <div class="name" id="userName">הגנן הדיגיטלי</div>
+        <p>על השלמת מסלול הלמידה של <b>JavaGarden</b>, שליטה בלולאות, משתנים ומערכים, והפיכת הגן הדיגיטלי למקום פורח וירוק.</p>
+        
+        <div class="stamp">🏆</div>
+        
+        <button class="btn-print" onclick="window.print()">הדפס תעודה 🖨️</button>
+        <a href="index.html" class="back-home">חזרה לדף הבית</a>
+    </div>
+
+    <script>
+        // אפשר להוסיף כאן לוגיקה שמושכת את שם המשתמש מה-localStorage
+        const savedName = localStorage.getItem('javaGardenName') || "מתכנת Java מוסמך";
+        document.getElementById('userName').innerText = savedName;
+    </script>
+</body>
+</html>

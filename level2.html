@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שלב 2 - לולאות</title>
+    <style>
+        body { font-family: sans-serif; display: flex; height: 100vh; margin: 0; }
+        #code-side { flex: 1; background: #1e1e1e; color: white; padding: 40px; display: flex; flex-direction: column; }
+        #garden-side { flex: 1; background: #e3f2fd; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+        textarea { flex-grow: 1; background: #252526; color: #ce9178; font-family: monospace; font-size: 1.1rem; padding: 20px; border-radius: 10px; border: 1px solid #444; }
+        button { padding: 20px; margin-top: 20px; background: #2196f3; color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 10px; font-size: 1.2rem; }
+        #flower { font-size: 60px; transition: transform 0.5s; }
+        #water-can { font-size: 50px; position: absolute; top: 30%; opacity: 0; transition: 0.3s; }
+        .watering { opacity: 1 !important; transform: rotate(-30deg); }
+    </style>
+</head>
+<body>
+    <div id="code-side">
+        <h2>משימה 2: לולאת השקיה</h2>
+        <p>עזור לפרח לצמוח! כתוב לולאת <b>for</b> שתרוץ <b>3</b> פעמים ותפעיל את <code>water();</code></p>
+        <textarea id="code-input" spellcheck="false">for(int i=0; i<3; i++) {
+    water();
+}</textarea>
+        <button onclick="runLoop()">הפעל לולאה 💧</button>
+        <a href="map.html" style="color: #4fc1ff; margin-top: 20px; display: block; text-decoration: none;">🔙 חזור למפה</a>
+    </div>
+    <div id="garden-side">
+        <div id="water-can">🚿</div>
+        <div id="flower">🌱</div>
+        <div style="font-size: 50px;">🏺</div>
+        <h3 id="status">הפרח צמא...</h3>
+    </div>
+    <script>
+        async function runLoop() {
+            const code = document.getElementById('code-input').value;
+            if(code.includes("i<3") && code.includes("water()")) {
+                const flower = document.getElementById('flower');
+                const can = document.getElementById('water-can');
+                for(let i=1; i<=3; i++) {
+                    can.classList.add('watering');
+                    await new Promise(r => setTimeout(r, 600));
+                    flower.style.transform = `scale(${1 + i*0.3})`;
+                    can.classList.remove('watering');
+                    await new Promise(r => setTimeout(r, 400));
+                }
+                flower.innerText = "🌻";
+                document.getElementById('status').innerText = "עבודה טובה! הלולאה עבדה!";
+            } else {
+                alert("בדוק את הקוד - האם הלולאה רצה בדיוק 3 פעמים?");
+            }
+        }
+    </script>
+</body>
+</html>

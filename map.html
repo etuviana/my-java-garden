@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaGarden - מפת המסע</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; text-align: center; padding-top: 50px; margin: 0; }
+        .map { display: flex; justify-content: center; align-items: center; gap: 30px; margin: 80px 0; flex-wrap: wrap; }
+        .node { width: 140px; height: 140px; background: #ecf0f1; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-decoration: none; color: #333; font-weight: bold; transition: 0.3s; box-shadow: 0 10px 0 #bdc3c7; position: relative; }
+        .node:hover { transform: translateY(-10px); background: #fff; box-shadow: 0 15px 0 #bdc3c7; }
+        .node.step1 { border: 4px solid #4caf50; }
+        .node.step2 { border: 4px solid #2196f3; }
+        .node.step3 { border: 4px solid #ff9800; }
+        .nav-links { margin-top: 50px; background: rgba(0,0,0,0.2); padding: 20px; }
+        .nav-links a { color: #4fc1ff; text-decoration: none; margin: 0 20px; font-weight: bold; }
+        .icon { font-size: 40px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <h1>המסע שלך בגן ה-Java</h1>
+    <div class="map">
+        <a href="level1.html" class="node step1"><span class="icon">🌱</span><span>שלב 1<br>משתנים</span></a>
+        <a href="level2.html" class="node step2"><span class="icon">🚿</span><span>שלב 2<br>לולאות</span></a>
+        <a href="level3.html" class="node step3"><span class="icon">🌻</span><span>שלב 3<br>מערכים</span></a>
+    </div>
+    <div class="nav-links">
+        <a href="profile.html">👤 פרופיל</a>
+        <a href="shop.html">💰 חנות</a>
+        <a href="index.html">🏠 מסך הבית</a>
+    </div>
+	
+	<a href="certificate.html" class="node" style="border: 4px solid #ffd700; background: #fffde7;">
+    <span class="icon">🏆</span>
+    <span>סיום המסע<br>תעודה</span>
+</a>
+</body>
+</html>

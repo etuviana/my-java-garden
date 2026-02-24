@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שלב 1 - משתנים</title>
+    <style>
+        body { font-family: sans-serif; display: flex; height: 100vh; margin: 0; }
+        #code-side { flex: 1; background: #282c34; color: white; padding: 40px; display: flex; flex-direction: column; }
+        #garden-side { flex: 1; background: #e0f7fa; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        textarea { flex-grow: 1; background: #1e2127; color: #98c379; font-family: monospace; font-size: 1.2rem; padding: 20px; border-radius: 10px; border: 1px solid #444; outline: none; }
+        button { padding: 20px; margin-top: 20px; background: #98c379; border: none; font-weight: bold; cursor: pointer; border-radius: 10px; font-size: 1.2rem; }
+        #flower { font-size: 100px; transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: scale(0); }
+        .back-link { color: #61afef; margin-top: 20px; text-decoration: none; display: block; }
+    </style>
+</head>
+<body>
+    <div id="code-side">
+        <h2>משימה 1: זריעת הפרח</h2>
+        <p>ב-Java, משתנה מסוג <b>int</b> שומר מספרים שלמים. צור משתנה בשם <b>petals</b> עם הערך <b>8</b>.</p>
+        <textarea id="code-input" spellcheck="false">int petals = </textarea>
+        <button onclick="check()">הפעל קוד ▶️</button>
+        <a href="map.html" class="back-link">🔙 חזור למפה</a>
+    </div>
+    <div id="garden-side">
+        <div id="flower">🌸</div>
+        <div style="font-size: 60px;">🏺</div>
+        <h3 id="status">העציץ מחכה לקוד שלך...</h3>
+    </div>
+    <script>
+        function check() {
+            const code = document.getElementById('code-input').value;
+            if(code.includes("int petals = 8;")) {
+                document.getElementById('flower').style.transform = "scale(1.5) rotate(360deg)";
+                document.getElementById('status').innerText = "מדהים! יצרת אובייקט עם 8 עלי כותרת!";
+                document.getElementById('status').style.color = "#2e7d32";
+            } else {
+                alert("אופס! שים לב לכתוב בדיוק: int petals = 8;");
+            }
+        }
+    </script>
+</body>
+</html>
